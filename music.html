@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musik Cinta - Playlist Kita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .music-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+        }
+        .music-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            height: 100px;
+            margin: 2rem 0;
+        }
+        .visualizer-bar {
+            width: 8px;
+            background: linear-gradient(180deg, var(--rose), var(--gold));
+            border-radius: 4px;
+            animation: visualizer 1s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--rose);
+        }
+        .visualizer-bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+        .visualizer-bar:nth-child(2) { height: 70%; animation-delay: 0.1s; }
+        .visualizer-bar:nth-child(3) { height: 50%; animation-delay: 0.2s; }
+        .visualizer-bar:nth-child(4) { height: 90%; animation-delay: 0.3s; }
+        .visualizer-bar:nth-child(5) { height: 60%; animation-delay: 0.4s; }
+        .visualizer-bar:nth-child(6) { height: 80%; animation-delay: 0.5s; }
+        .visualizer-bar:nth-child(7) { height: 45%; animation-delay: 0.6s; }
+        .visualizer-bar:nth-child(8) { height: 75%; animation-delay: 0.7s; }
+        .visualizer-bar:nth-child(9) { height: 55%; animation-delay: 0.8s; }
+        .visualizer-bar:nth-child(10) { height: 85%; animation-delay: 0.9s; }
+        @keyframes visualizer {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.5); }
+        }
+        .playlist-large {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .playlist-song {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.2rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+            cursor: none;
+        }
+        .playlist-song:hover {
+            background: rgba(255, 107, 129, 0.1);
+            border-color: rgba(255, 107, 129, 0.3);
+            transform: translateX(10px);
+            box-shadow: var(--shadow-rose);
+        }
+        .playlist-song.active {
+            background: rgba(255, 107, 129, 0.15);
+            border-color: var(--rose);
+        }
+        .song-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-rose);
+        }
+        .song-info {
+            flex: 1;
+        }
+        .song-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+        .song-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .song-duration {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .song-play {
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose);
+            transition: var(--transition);
+            cursor: none;
+        }
+        .song-play:hover {
+            background: var(--rose);
+            color: white;
+            box-shadow: var(--shadow-rose);
+        }
+        .lyrics-box {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            text-align: center;
+        }
+        .lyrics-box h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--rose);
+            margin-bottom: 1.5rem;
+        }
+        .lyrics-text {
+            font-family: var(--font-script);
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+        .lyrics-text .highlight {
+            color: var(--rose);
+            font-size: 1.5rem;
+        }
+        .big-player {
+            max-width: 500px;
+            margin: 0 auto 3rem;
+            background: linear-gradient(135deg, rgba(255,107,129,0.2), rgba(255,215,0,0.1));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            box-shadow: var(--shadow-rose);
+        }
+        .big-cover {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: var(--shadow-rose);
+            animation: spin 20s linear infinite paused;
+        }
+        .big-cover.playing {
+            animation-play-state: running;
+        }
+        .big-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .big-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: none;
+            transition: var(--transition);
+        }
+        .big-btn:hover {
+            color: var(--rose);
+            transform: scale(1.2);
+        }
+        .big-btn.play {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow-rose);
+        }
+        .big-btn.play:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 107, 129, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-loader">
+        <div class="loader-text">Musik Cinta</div>
+        <div class="loader-heart">🎵</div>
+    </div>
+    <div class="floating-hearts"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">💖 My Love</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="letter.html" class="nav-link">Surat Cinta</a></li>
+                <li><a href="gallery.html" class="nav-link">Album Kita</a></li>
+                <li><a href="music.html" class="nav-link active">Musik</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="music-hero">
+        <div class="hero-bg">
+            <img src="images/bg.jpg" alt="Background">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" style="padding-top: 80px;">
+            <div class="hero-badge">🎵 Playlist Cinta</div>
+            <h1 class="hero-title">
+                <span class="line1">Musik</span>
+                <span class="line2">Cinta Kita</span>
+            </h1>
+            <p class="hero-subtitle">Lagu-lagu yang menggambarkan perasaan hatiku...</p>
+
+            <div class="music-visualizer">
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-label">🎵 Now Playing</span>
+            <h2 class="section-title">Player</h2>
+        </div>
+        <div class="big-player reveal">
+            <div class="big-cover" id="bigCover">💿</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.5rem;">Perfect</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Ed Sheeran</p>
+            <div class="music-progress">
+                <div class="music-progress-bar" id="bigProgress"></div>
+            </div>
+            <div class="big-controls">
+                <button class="big-btn" onclick="prevSong()"><i class="fas fa-step-backward"></i></button>
+                <button class="big-btn play" id="bigPlayBtn" onclick="toggleBigPlay()"><i class="fas fa-play"></i></button>
+                <button class="big-btn" onclick="nextSong()"><i class="fas fa-step-forward"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-label">🎶 Playlist</span>
+            <h2 class="section-title">Lagu-Lagu Cinta Kita</h2>
+        </div>
+        <div class="playlist-large">
+            <div class="playlist-song active reveal" data-index="0">
+                <div class="song-number">1</div>
+                <div class="song-info">
+                    <h4>Perfect</h4>
+                    <p>Ed Sheeran</p>
+                </div>
+                <div class="song-duration">4:23</div>
+                <div class="song-play" onclick="playSong(0)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="1">
+                <div class="song-number">2</div>
+                <div class="song-info">
+                    <h4>All of Me</h4>
+                    <p>John Legend</p>
+                </div>
+                <div class="song-duration">4:29</div>
+                <div class="song-play" onclick="playSong(1)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="2">
+                <div class="song-number">3</div>
+                <div class="song-info">
+                    <h4>Thinking Out Loud</h4>
+                    <p>Ed Sheeran</p>
+                </div>
+                <div class="song-duration">4:41</div>
+                <div class="song-play" onclick="playSong(2)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="3">
+                <div class="song-number">4</div>
+                <div class="song-info">
+                    <h4>Just the Way You Are</h4>
+                    <p>Bruno Mars</p>
+                </div>
+                <div class="song-duration">3:40</div>
+                <div class="song-play" onclick="playSong(3)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="4">
+                <div class="song-number">5</div>
+                <div class="song-info">
+                    <h4>A Thousand Years</h4>
+                    <p>Christina Perri</p>
+                </div>
+                <div class="song-duration">4:45</div>
+                <div class="song-play" onclick="playSong(4)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="5">
+                <div class="song-number">6</div>
+                <div class="song-info">
+                    <h4>I Will Always Love You</h4>
+                    <p>Whitney Houston</p>
+                </div>
+                <div class="song-duration">4:31</div>
+                <div class="song-play" onclick="playSong(5)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="6">
+                <div class="song-number">7</div>
+                <div class="song-info">
+                    <h4>Can't Help Falling in Love</h4>
+                    <p>Elvis Presley</p>
+                </div>
+                <div class="song-duration">3:01</div>
+                <div class="song-play" onclick="playSong(6)"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="playlist-song reveal" data-index="7">
+                <div class="song-number">8</div>
+                <div class="song-info">
+                    <h4>Endless Love</h4>
+                    <p>Lionel Richie & Diana Ross</p>
+                </div>
+                <div class="song-duration">4:27</div>
+                <div class="song-play" onclick="playSong(7)"><i class="fas fa-play"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-label">🎵 Lyrics</span>
+            <h2 class="section-title">Lirik yang Menggambarkan Kita</h2>
+        </div>
+        <div class="lyrics-box reveal">
+            <h3>Perfect - Ed Sheeran</h3>
+            <div class="lyrics-text">
+                <p>I found a love for me</p>
+                <p>Darling, just dive right in and follow my lead</p>
+                <p>Well, I found a girl, beautiful and sweet</p>
+                <p class="highlight">Oh, I never knew you were the someone waiting for me</p>
+                <p><br></p>
+                <p>'Cause we were just kids when we fell in love</p>
+                <p>Not knowing what it was</p>
+                <p class="highlight">I will not give you up this time</p>
+                <p><br></p>
+                <p>Darling, just kiss me slow</p>
+                <p class="highlight">Your heart is all I own</p>
+                <p>And in your eyes, you're holding mine</p>
+                <p><br></p>
+                <p class="highlight">Baby, I'm dancing in the dark</p>
+                <p class="highlight">With you between my arms</p>
+                <p class="highlight">Barefoot on the grass</p>
+                <p class="highlight">Listening to our favourite song</p>
+                <p><br></p>
+                <p class="highlight">When you said you looked a mess</p>
+                <p class="highlight">I whispered underneath my breath</p>
+                <p class="highlight">But you heard it</p>
+                <p class="highlight">Darling, you look perfect tonight</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p class="footer-text">Dibuat dengan penuh cinta untukmu 💕</p>
+        <div class="footer-heart">💖</div>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            &copy; 2026 - Selamanya Bersamamu
+        </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Big Player Functions
+        let bigIsPlaying = false;
+        let currentSong = 0;
+        const songs = [
+            { title: 'Perfect', artist: 'Ed Sheeran', emoji: '💿' },
+            { title: 'A Thousand Years', artist: 'Christina Perri', emoji: '💿' },
+            { title: 'can't help falling in love with you', artist: 'Elvis Presley', emoji: '💿' },
+            { title: 'menunggumu', artist: 'Peterpan', emoji: '💿' },
+            { title: 'beautiful in white', artist: 'Shane Filan', emoji: '💿' },
+            { title: 'I Will Always Love You', artist: 'Whitney Houston', emoji: '💿' },
+            { title: 'sempurna', artist: 'Andra and The Backbone', emoji: '💿' },
+            { title: 'Ours To Keeps', artist: 'Kendis', emoji: '💿' }
+        ];
+
+        function toggleBigPlay() {
+            const btn = document.getElementById('bigPlayBtn');
+            const cover = document.getElementById('bigCover');
+            bigIsPlaying = !bigIsPlaying;
+
+            if (bigIsPlaying) {
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                cover.classList.add('playing');
+            } else {
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+                cover.classList.remove('playing');
+            }
+        }
+
+        function playSong(index) {
+            currentSong = index;
+            updateBigPlayer();
+            document.querySelectorAll('.playlist-song').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+            if (!bigIsPlaying) toggleBigPlay();
+        }
+
+        function prevSong() {
+            currentSong = (currentSong - 1 + songs.length) % songs.length;
+            updateBigPlayer();
+        }
+
+        function nextSong() {
+            currentSong = (currentSong + 1) % songs.length;
+            updateBigPlayer();
+        }
+
+        function updateBigPlayer() {
+            const song = songs[currentSong];
+            document.querySelector('.big-player h3').textContent = song.title;
+            document.querySelector('.big-player p').textContent = song.artist;
+            document.getElementById('bigCover').textContent = song.emoji;
+            document.querySelectorAll('.playlist-song').forEach((el, i) => {
+                el.classList.toggle('active', i === currentSong);
+            });
+        }
+
+        // Simulate progress bar
+        setInterval(() => {
+            if (bigIsPlaying) {
+                const bar = document.getElementById('bigProgress');
+                const currentWidth = parseFloat(bar.style.width) || 0;
+                if (currentWidth >= 100) {
+                    bar.style.width = '0%';
+                    nextSong();
+                } else {
+                    bar.style.width = (currentWidth + 0.5) + '%';
+                }
+            }
+        }, 100);
+    </script>
+</body>
+</html>

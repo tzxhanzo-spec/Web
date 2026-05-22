@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Kita - Kenangan Indah</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gallery-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+        }
+        .gallery-3d {
+            perspective: 1500px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .photo-3d {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: none;
+        }
+        .photo-3d:hover {
+            transform: rotateY(-15deg) rotateX(5deg) translateZ(30px);
+        }
+        .photo-3d-inner {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #f5e6d3, #e8d5c0);
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.3),
+                0 0 40px rgba(255, 107, 129, 0.15),
+                inset 0 0 30px rgba(255,255,255,0.1);
+            backface-visibility: hidden;
+        }
+        .photo-3d-inner img {
+            width: 100%;
+            height: 75%;
+            object-fit: cover;
+            border-radius: 12px;
+            filter: sepia(15%) contrast(1.05) saturate(1.1);
+            transition: filter 0.5s;
+        }
+        .photo-3d:hover .photo-3d-inner img {
+            filter: sepia(0%) contrast(1) saturate(1.2);
+        }
+        .photo-3d-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        .photo-3d-back h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .photo-3d-back p {
+            font-family: var(--font-script);
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+        }
+        .photo-caption-3d {
+            padding: 1rem;
+            text-align: center;
+        }
+        .photo-caption-3d h4 {
+            font-family: var(--font-script);
+            font-size: 1.3rem;
+            color: #5a3a2a;
+            margin-bottom: 0.3rem;
+        }
+        .photo-caption-3d .date {
+            font-size: 0.85rem;
+            color: #8a6a5a;
+            font-family: var(--font-body);
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--rose), var(--gold));
+            box-shadow: 0 0 20px var(--rose);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 0 2rem;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--rose);
+            border-radius: 50%;
+            box-shadow: var(--shadow-rose);
+            top: 0;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+        .timeline-content {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+        }
+        .timeline-content h4 {
+            font-family: var(--font-script);
+            font-size: 1.3rem;
+            color: var(--rose);
+            margin-bottom: 0.5rem;
+        }
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-loader">
+        <div class="loader-text">Album Kita</div>
+        <div class="loader-heart">📸</div>
+    </div>
+    <div class="floating-hearts"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">💖 My Love</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="letter.html" class="nav-link">Surat Cinta</a></li>
+                <li><a href="gallery.html" class="nav-link active">Album Kita</a></li>
+                <li><a href="music.html" class="nav-link">Musik</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="gallery-hero">
+        <div class="hero-bg">
+            <img src="images/bg.jpg" alt="Background">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" style="padding-top: 80px;">
+            <div class="hero-badge">📸 Album Kenangan</div>
+            <h1 class="hero-title">
+                <span class="line1">Momen</span>
+                <span class="line2">Berharga</span>
+            </h1>
+            <p class="hero-subtitle">Setiap foto adalah cerita cinta yang tak terlupakan...</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-label">💕 3D Gallery</span>
+            <h2 class="section-title">Kenangan Kita</h2>
+            <p class="section-desc">Hover untuk melihat efek 3D yang romantis...</p>
+        </div>
+        <div class="gallery-3d">
+            <div class="photo-3d reveal">
+                <div class="photo-3d-inner">
+                    <img src="images/photo1.jpg" alt="Kenangan 1">
+                    <div class="photo-caption-3d">
+                        <h4>Pertemuan Pertama</h4>
+                        <div class="date">12 Mei 2026</div>
+                    </div>
+                </div>
+                <div class="photo-3d-back">
+                    <h3>💖</h3>
+                    <p>Awal kita bersama 💕
+Hari dimana semuanya dimulai… dari chat sederhana jadi rasa yang spesial 🥺✨
+Tanggal yang bakal selalu diingat sebagai awal cerita kita 🌙💖.</p>
+                </div>
+            </div>
+            <div class="photo-3d reveal">
+                <div class="photo-3d-inner">
+                    <img src="images/photo2.jpg" alt="Kenangan 2">
+                    <div class="photo-caption-3d">
+                        <h4>Kenal Pertama</h4>
+                        <div class="date">13 Mei 2026</div>
+                    </div>
+                </div>
+                <div class="photo-3d-back">
+                    <h3>💕</h3>
+                    <p>Mulai nyaman cerita banyak hal 🥺💖
+Dari hal random sampai hal yang lagi dipikirin 🌸.</p>
+                </div>
+            </div>
+            <div class="photo-3d reveal">
+                <div class="photo-3d-inner">
+                    <img src="images/photo3.jpg" alt="Kenangan 3">
+                    <div class="photo-caption-3d">
+                        <h4>Akrab Bersama</h4>
+                        <div class="date">14 Mei 2026</div>
+                    </div>
+                </div>
+                <div class="photo-3d-back">
+                    <h3>🌴</h3>
+                    <p>Hari pertama mulai saling perhatian lebih 😳💕
+“Nanti makan yaa~” jadi kalimat sederhana yang bikin senyum ✨.</p>
+                </div>
+            </div>
+            <div class="photo-3d reveal">
+                <div class="photo-3d-inner">
+                    <img src="images/dance.png" alt="Kenangan 4">
+                    <div class="photo-caption-3d">
+                        <h4>Telfon Bersama</h4>
+                        <div class="date">15 Mei 2026</div>
+                    </div>
+                </div>
+                <div class="photo-3d-back">
+                    <h3>💃</h3>
+                    <p>Mulai ada rasa takut kehilangan 🥺🌙
+Kalau lama bales langsung kepikiran 😤💕.</p>
+                </div>
+            </div>
+            <div class="photo-3d reveal">
+                <div class="photo-3d-inner">
+                    <img src="images/rose.png" alt="Kenangan 5">
+                    <div class="photo-caption-3d">
+                        <h4>Perasaan Pertama</h4>
+                        <div class="date">16 Mei 2026</div>
+                    </div>
+                </div>
+                <div class="photo-3d-back">
+                    <h3>🌹</h3>
+                    <p>Mulai saling terbuka 🫂💕
+Ngerasa ada seseorang yang bisa bikin tenang 🌙.</p>
+                </div>
+            </div>
+            <div class="photo-3d reveal">
+                <div class="photo-3d-inner">
+                    <img src="images/petals.png" alt="Kenangan 6">
+                    <div class="photo-caption-3d">
+                        <h4>Perhtian
+                        Kecil</h4>
+                        <div class="date">17 Mei 2026</div>
+                    </div>
+                </div>
+                <div class="photo-3d-back">
+                    <h3>🎉</h3>
+                    <p>Hari yang penuh perhatian kecil 🥺💖
+Good morning & good night mulai terasa spesial 🌅🌃.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-label">📅 Timeline</span>
+            <h2 class="section-title">Perjalanan Cinta Kita</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>18 Mei 2026</h4>
+                    <p>Makin nyaman satu sama lain 🌸💕
+Walau cuma chat sederhana tetap bikin bahagia ✨.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>19 Mei 2026</h4>
+                    <p>Hari dimana rasa sayang makin terasa 🥺💕
+Mulai sadar kalau hubungan ini berarti banget 🌹.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>20 Mei 2026</h4>
+                    <p>Masih bersama sampai hari ini 🌸✨
+Masih saling peduli 💕
+Masih saling menjaga 🫂
+Dan semoga timeline ini terus berlanjut 🥹🌙.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>21 Mei 2026</h4>
+                    <p>Hari penuh kangen 😭💖
+Scrolling chat lama sambil senyum sendiri 🌸✨.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>22 Mei 2026</h4>
+                    <p>Masih bertahan sampai sekarang 🫂💕
+Walau jauh 🌙
+Walau cuma bisa ketemu lewat layar 📱
+Tapi rasa sayangnya masih sama 🥺✨.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Sekarang & Selamanya</h4>
+                    <p>Kisah kita masih berlanjut. Aku berjanji akan mencintaimu selamanya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p class="footer-text">Dibuat dengan penuh cinta untukmu 💕</p>
+        <div class="footer-heart">💖</div>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            &copy; 2026 - Selamanya Bersamamu
+        </p>
+    </footer>
+
+    <div class="music-player">
+        <div class="music-header">
+            <div class="music-cover">🎵</div>
+            <div class="music-info">
+                <h4>Perfect</h4>
+                <p>Ed Sheeran</p>
+            </div>
+        </div>
+        <div class="music-progress">
+            <div class="music-progress-bar"></div>
+        </div>
+        <div class="music-controls">
+            <button class="music-btn prev"><i class="fas fa-step-backward"></i></button>
+            <button class="music-btn play"><i class="fas fa-play"></i></button>
+            <button class="music-btn next"><i class="fas fa-step-forward"></i></button>
+        </div>
+        <div class="music-playlist">
+            <div class="playlist-item active">
+                <i class="fas fa-music"></i>
+                <span>Perfect - Ed Sheeran</span>
+            </div>
+            <div class="playlist-item">
+                <i class="fas fa-music"></i>
+                <span>All of Me - John Legend</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
